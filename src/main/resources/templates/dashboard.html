@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LITTLE DROPS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .container-main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+        
+        .stat-card.success { border-left-color: var(--success-color); }
+        .stat-card.warning { border-left-color: var(--warning-color); }
+        .stat-card.danger { border-left-color: var(--danger-color); }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .stat-card.success .stat-number { color: var(--success-color); }
+        .stat-card.warning .stat-number { color: var(--warning-color); }
+        .stat-card.danger .stat-number { color: var(--danger-color); }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .page-header {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .page-header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 12px;
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .table thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+        
+        .table th {
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .table td {
+            padding: 1rem;
+            border-color: #e0e0e0;
+            vertical-align: middle;
+        }
+        
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+            color: white;
+        }
+        
+        .badge {
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            font-weight: 500;
+        }
+        
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-lg">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-hospital"></i> LITTLE DROPS
+            </a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admission"><i class="bi bi-person-plus"></i> New Admission</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-main container-lg">
+        <!-- Page Header -->
+        <div class="page-header">
+            <i class="bi bi-speedometer2" style="font-size: 2rem; color: var(--secondary-color);"></i>
+            <div>
+                <h1>Dashboard</h1>
+                <small class="text-muted">Patient Management Overview</small>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-4">
+            <div class="col">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-people-fill" style="color: var(--secondary-color);"></i></div>
+                    <div class="stat-number" th:text="${totalAdmissions}">0</div>
+                    <div class="stat-label">Total Admissions</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="bi bi-graph-up-arrow" style="color: var(--success-color);"></i></div>
+                    <div class="stat-number" th:text="${admissionsLast28Days}">0</div>
+                    <div class="stat-label">This Month</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="stat-card danger">
+                    <div class="stat-icon"><i class="bi bi-exclamation-circle" style="color: var(--danger-color);"></i></div>
+                    <div class="stat-number" th:text="${totalDeaths}">0</div>
+                    <div class="stat-label">Total Deaths</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="stat-card warning">
+                    <div class="stat-icon"><i class="bi bi-clock-history" style="color: var(--warning-color);"></i></div>
+                    <div class="stat-number" th:text="${pendingCommitments}">0</div>
+                    <div class="stat-label">Pending Approvals</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Admissions Section -->
+        <div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="section-title mb-0">Recent Admissions</h2>
+                <a href="/admission" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-circle"></i> New Admission
+                </a>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" th:if="${patients} and ${patients.size()} > 0">
+                    <thead>
+                        <tr>
+                            <th><i class="bi bi-person"></i> Name</th>
+                            <th><i class="bi bi-calendar"></i> Age</th>
+                            <th><i class="bi bi-file-text"></i> Memo No.</th>
+                            <th><i class="bi bi-clock"></i> Admission Date</th>
+                            <th><i class="bi bi-tag"></i> Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${patients}">
+                            <td>
+                                <strong th:text="${p.name}">Name</strong>
+                            </td>
+                            <td th:text="${p.age}">0</td>
+                            <td>
+                                <code th:text="${p.memoNumber}">-</code>
+                            </td>
+                            <td th:text="${#dates.format(p.admissionDate,'MMM dd, yyyy HH:mm')}">date</td>
+                            <td>
+                                <span class="badge bg-success" th:if="${p.status == 'admitted'}">
+                                    <i class="bi bi-check-circle"></i> Admitted
+                                </span>
+                                <span class="badge bg-warning text-dark" th:if="${p.status == 'pending'}">
+                                    <i class="bi bi-hourglass-split"></i> Pending
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div th:if="!${patients} or ${patients.size()} == 0" class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> No admissions yet. <a href="/admission">Create the first admission</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

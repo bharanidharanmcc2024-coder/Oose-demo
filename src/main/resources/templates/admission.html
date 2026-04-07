@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Admission - LITTLE DROPS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .container-main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+        
+        .form-card {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        
+        .page-header {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .page-header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        
+        .form-section-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 12px;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.1rem;
+        }
+        
+        .form-section-title:first-of-type {
+            margin-top: 0;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 15px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.3rem rgba(52, 152, 219, 0.1);
+        }
+        
+        .required-note {
+            color: #e74c3c;
+            margin-left: 0.25rem;
+        }
+        
+        .form-text {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 32px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+            color: white;
+        }
+        
+        .btn-back {
+            background: #95a5a6;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-back:hover {
+            background: #7f8c8d;
+            color: white;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-lg">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-hospital"></i> Seva Ashram
+            </a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/admission"><i class="bi bi-person-plus"></i> New Admission</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-main container-lg">
+        <!-- Page Header -->
+        <div class="page-header">
+            <i class="bi bi-person-plus" style="font-size: 2rem; color: var(--secondary-color);"></i>
+            <div>
+                <h1>New Admission</h1>
+                <small class="text-muted">Register a new patient admission</small>
+            </div>
+        </div>
+
+        <!-- Admission Form -->
+        <div class="form-card">
+            <form action="/submitAdmission" method="post" novalidate>
+                <!-- Personal Information Section -->
+                <div class="form-section-title">
+                    <i class="bi bi-person-circle"></i> Personal Information
+                </div>
+                
+                <div class="form-row">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            Full Name <span class="required-note">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Enter patient's full name"
+                            required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="age" class="form-label">
+                            Age <span class="required-note">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            class="form-control" 
+                            id="age" 
+                            name="age" 
+                            min="0" 
+                            max="150"
+                            placeholder="Enter age"
+                            required />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="mb-3">
+                        <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                        <input 
+                            type="date" 
+                            class="form-control" 
+                            id="dateOfBirth" 
+                            name="dateOfBirth"
+                            placeholder="Select date of birth" />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="memoNumber" class="form-label">Memo Number</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="memoNumber" 
+                            name="memoNumber"
+                            placeholder="Enter memo number" />
+                        <small class="form-text">Reference memo number from documents</small>
+                    </div>
+                </div>
+
+                <!-- Documentation Section -->
+                <div class="form-section-title">
+                    <i class="bi bi-file-earmark-text"></i> Documentation
+                </div>
+
+                <div class="form-row">
+                    <div class="mb-3">
+                        <label for="aadharNumber" class="form-label">Aadhar Number</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="aadharNumber" 
+                            name="aadharNumber"
+                            placeholder="Enter Aadhar number (optional)" />
+                        <small class="form-text">12-digit unique identification number</small>
+                    </div>
+                </div>
+
+                <!-- Guardian Information Section -->
+                <div class="form-section-title">
+                    <i class="bi bi-person-check"></i> Guardian Information
+                </div>
+
+                <div class="form-row">
+                    <div class="mb-3">
+                        <label for="guardianName" class="form-label">Guardian Name</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="guardianName" 
+                            name="guardianName"
+                            placeholder="Enter guardian's full name" />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="guardianSignature" class="form-label">Guardian Signature</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="guardianSignature" 
+                            name="guardianSignature"
+                            placeholder="Enter guardian's signature or initials" />
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="d-flex gap-3 justify-content-end" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e0e0e0;">
+                    <a href="/dashboard" class="btn-back">
+                        <i class="bi bi-arrow-left"></i> Back to Dashboard
+                    </a>
+                    <button type="submit" class="btn-submit">
+                        <i class="bi bi-check-circle"></i> Record Admission
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
